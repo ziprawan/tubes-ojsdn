@@ -1,0 +1,15 @@
+FROM mongo:6.0
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    iproute2 \
+    net-tools \
+    iputils-ping \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /data/db /var/log/mongodb
+
+ENTRYPOINT []
+CMD ["/bin/bash"]

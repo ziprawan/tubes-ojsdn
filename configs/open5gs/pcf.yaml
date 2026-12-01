@@ -1,0 +1,23 @@
+db_uri: mongodb://10.50.0.5/open5gs
+
+logger:
+  file:
+    path: /var/log/open5gs/pcf.log
+  level: info
+
+global:
+  max:
+    ue: 1024
+
+pcf:
+  sbi:
+    server:
+      - address: 10.50.0.10
+        port: 7782
+    client:
+      scp:
+        - uri: http://10.50.0.10:7778
+  metrics:
+    server:
+      - address: 10.50.0.10
+        port: 9092

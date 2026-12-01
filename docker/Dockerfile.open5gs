@@ -1,0 +1,39 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    software-properties-common \
+    gnupg \
+    ca-certificates \
+    curl \
+    iproute2 \
+    net-tools \
+    iptables \
+    iputils-ping \
+    iperf3 \
+    tcpdump \
+    ethtool \
+    procps \
+    lksctp-tools \
+    python3 \
+    python3-pymongo \
+    && add-apt-repository -y ppa:open5gs/latest \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+       open5gs-nrf \
+       open5gs-scp \
+       open5gs-amf \
+       open5gs-smf \
+       open5gs-upf \
+       open5gs-ausf \
+       open5gs-udm \
+       open5gs-udr \
+       open5gs-pcf \
+       open5gs-nssf \
+       open5gs-bsf \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /var/log/open5gs /etc/open5gs-custom
+
+CMD ["/bin/bash"]

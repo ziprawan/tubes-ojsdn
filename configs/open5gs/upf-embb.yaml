@@ -1,0 +1,25 @@
+logger:
+  file:
+    path: /var/log/open5gs/upf-embb.log
+  level: info
+
+global:
+  max:
+    ue: 1024
+
+upf:
+  pfcp:
+    server:
+      - address: 10.50.0.22
+  gtpu:
+    server:
+      - address: 192.168.50.22
+  metrics:
+    server:
+      - address: 10.50.0.22
+        port: 9090
+  session:
+    - subnet: 10.46.0.0/16
+      gateway: 10.46.0.1
+      dnn: internet
+      dev: ogstun

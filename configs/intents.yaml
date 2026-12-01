@@ -1,0 +1,84 @@
+# Declarative 5G Slice Business Intents (Topic 06: 5G Slice Isolation)
+# Translated by Slice Intent Engine into cgroup v2 quotas, tc HFSC/FQ-CoDel,
+# OVS OpenFlow 1.3 priorities, and Open5GS SMF/subscriber policy checks.
+
+system:
+  observation_interval_ms: 200
+  shared_upf_cpuset: "4"
+  urllc_migration_cpuset: "8"
+  embb_split_cpuset: "5"
+  observer_cpuset: "6-7"
+  ran_bridge: "s_ran"
+  ran_uplink_if: "veth-ran-ovs"
+  prometheus_exporter_port: 9100
+  latency_push_bind: "0.0.0.0"
+  latency_push_port: 9105
+
+slices:
+  urllc:
+    dnn: "edge-urllc"
+    sst: 1
+    sd: "000001"
+    container: "upf-urllc"
+    n3_ip: "192.168.50.21"
+    ovs_port: "sran-urllc"
+    sla:
+      zero_load_latency_ms: 3.0
+      target_p99_latency_ms: 5.0
+      max_drop_rate_pct: 0.1
+      guaranteed_bw_mbps: 100.0
+    resources:
+      cpu_weight_high: 200
+      cpu_weight_default: 100
+      min_cpu_quota: 0.50
+      max_cpu_quota: 1.00
+    network:
+      qdisc: "hfsc+fq_codel"
+      ovs_priority_normal: 300
+      ovs_priority_boosted: 400
+    smf_policy:
+      five_qi: 5
+      ambr_mbps: 200
+
+  embb:
+    dnn: "internet"
+    sst: 1
+    sd: "000002"
+    container: "upf-embb"
+    n3_ip: "192.168.50.22"
+    ovs_port: "sran-embb"
+    sla:
+      target_bw_mbps: 900.0
+      min_bw_mbps: 150.0
+      max_bw_mbps: 950.0
+    resources:
+      cpu_weight_best_effort: 50
+      cpu_weight_default: 100
+      min_cpu_quota: 0.20
+      max_cpu_quota: 1.00
+    network:
+      qdisc: "hfsc+fq_codel"
+      ovs_priority_normal: 100
+      ovs_priority_throttled: 50
+    smf_policy:
+      five_qi: 9
+      ambr_mbps: 2000
+
+mitigation:
+  # Online convex optimization weights
+  w_rate_loss: 1.2
+  w_cpu_loss: 0.40
+  w_smoothness: 0.35
+  dual_step_up: 2.5
+  dual_step_down: 0.55
+  dual_max: 55.0
+  # Escalation to UPF core migration/split
+  migration_violation_streak: 2
+  migration_lambda_trigger: 12.0
+  migration_recovery_streak: 15
+  # Rule-based comparison baseline parameters
+  rule_based_p99_trigger_ms: 5.0
+  rule_based_p99_recover_ms: 2.8
+  rule_based_recover_streak: 10
+  rule_based_throttle_mbps: 300.0
+  rule_based_throttle_cpu: 0.35

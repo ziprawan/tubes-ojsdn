@@ -1,0 +1,24 @@
+logger:
+  file:
+    path: /var/log/open5gs/udm.log
+  level: info
+
+global:
+  max:
+    ue: 1024
+
+udm:
+  hnet:
+    - id: 1
+      scheme: 1
+      key: /etc/open5gs/hnet/curve25519-1.key
+    - id: 2
+      scheme: 2
+      key: /etc/open5gs/hnet/secp256r1-2.key
+  sbi:
+    server:
+      - address: 10.50.0.10
+        port: 7780
+    client:
+      scp:
+        - uri: http://10.50.0.10:7778

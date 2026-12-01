@@ -1,0 +1,59 @@
+logger:
+  file:
+    path: /var/log/open5gs/smf.log
+  level: info
+
+global:
+  max:
+    ue: 1024
+
+smf:
+  sbi:
+    server:
+      - address: 10.50.0.12
+        port: 7777
+    client:
+      scp:
+        - uri: http://10.50.0.10:7778
+  info:
+    - s_nssai:
+        - sst: 1
+          sd: "000001"
+          dnn:
+            - edge-urllc
+        - sst: 1
+          sd: "000002"
+          dnn:
+            - internet
+  pfcp:
+    server:
+      - address: 10.50.0.12
+    client:
+      upf:
+        - address: 10.50.0.21
+          dnn: edge-urllc
+        - address: 10.50.0.22
+          dnn: internet
+  gtpc:
+    server:
+      - address: 10.50.0.12
+  gtpu:
+    server:
+      - address: 10.50.0.12
+  metrics:
+    server:
+      - address: 10.50.0.12
+        port: 9090
+  session:
+    - subnet: 10.45.0.0/16
+      gateway: 10.45.0.1
+      dnn: edge-urllc
+    - subnet: 10.46.0.0/16
+      gateway: 10.46.0.1
+      dnn: internet
+  dns:
+    - 8.8.8.8
+    - 1.1.1.1
+  mtu: 1400
+  ctf:
+    enabled: no
